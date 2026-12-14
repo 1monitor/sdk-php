@@ -83,6 +83,12 @@ The exit code travels as `?exit_code=N`; a non-zero value marks the ping as fail
 
 1Monitor sweeps common credential shapes (tokens, API keys, private keys) out of ping output before storing it, but that is a safety net, not permission: send your job's diagnostic output, not its environment or its config.
 
+`pingStart` takes output too, for context about the run such as what triggered it. It stays with the run even if the run never finishes, and gets the same 10 KB cap and credential sweep:
+
+```php
+$client->pingStart($token, output: "trigger: schedule\nrun: https://github.com/acme/app/actions/runs/123");
+```
+
 ### Tagging pings with the deployed version
 
 Every ping can carry the version of the code that sent it — a release number or the deployed commit SHA — so 1Monitor can tell which deploy a run belongs to. Pass it per call:

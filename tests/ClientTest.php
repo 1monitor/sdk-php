@@ -130,24 +130,28 @@ final class ClientTest extends TestCase
         self::assertSame("trigger: schedule\n", (string) $requests[0]->getBody());
     }
 
-    public function testEmptyOutputSendsAPlainGetPing(): void
+    #[DataProvider('pingMethods')]
+    public function testEmptyOutputSendsAPlainGetPing(string $method, string $expectedUrl): void
     {
         $requests = [];
         $client = self::clientFor([new Response(200)], $requests);
 
-        $client->pingFail('tok_abc', output: '');
+        $client->{$method}('tok_abc', output: '');
 
         self::assertSame('GET', $requests[0]->getMethod());
+        self::assertSame($expectedUrl, (string) $requests[0]->getUri());
         self::assertSame('', (string) $requests[0]->getBody());
     }
 
-    public function testOversizedOutputIsTruncatedBeforeSending(): void
+    #[DataProvider('pingMethods')]
+    public function testOversizedOutputIsTruncatedBeforeSending(string $method, string $expectedUrl): void
     {
         $requests = [];
         $client = self::clientFor([new Response(200)], $requests);
 
-        $client->pingFail('tok_abc', output: str_repeat('x', Client::MAX_OUTPUT_BYTES + 500));
+        $client->{$method}('tok_abc', output: str_repeat('x', Client::MAX_OUTPUT_BYTES + 500));
 
+        self::assertSame($expectedUrl, (string) $requests[0]->getUri());
         self::assertSame(Client::MAX_OUTPUT_BYTES, strlen((string) $requests[0]->getBody()));
     }
 
