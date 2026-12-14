@@ -8,6 +8,14 @@ While the package is at `0.x`, minor releases may contain breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- `pingStart()` accepts an optional named `output` argument, sent as the request body like the output of the other pings. Use it for context about the run, such as what triggered it; it stays with the run even if the run never finishes.
+
+### Changed
+
+- **Breaking for implementers of `ClientInterface`:** `pingStart()` gained the optional `output` parameter, so your own implementations and test doubles must declare it too. Callers are unaffected.
+
 ## [0.5.2] - 2026-11-10
 
 ### Changed

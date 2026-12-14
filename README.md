@@ -143,13 +143,13 @@ Keep the token in the environment rather than in the source — it is a credenti
 | Method | URL | Meaning |
 |---|---|---|
 | `ping($token, ?$exitCode, ?$output, ?$version)` | `/ping/{token}` | The job is alive. |
-| `pingStart($token, ?$version)` | `/ping/{token}/start` | A run has started. |
+| `pingStart($token, ?$version, ?$output)` | `/ping/{token}/start` | A run has started. |
 | `pingSuccess($token, ?$exitCode, ?$output, ?$version)` | `/ping/{token}/success` | The open run finished successfully. |
 | `pingFail($token, ?$exitCode, ?$output, ?$version)` | `/ping/{token}/fail` | The open run failed. |
 
 Each returns `bool`: `true` when 1Monitor accepted the ping, `false` when it did not.
 
-`exitCode`, `output` and `version` are optional and named. A ping with output is sent as a `POST` with the output as the body; without one it stays a `GET`. `pingStart` carries no exit code or output — the job has not produced a result yet — but does carry a version. Exit codes outside 0–255 are ignored by the server.
+`exitCode`, `output` and `version` are optional and named. A ping with output is sent as a `POST` with the output as the body; without one it stays a `GET`. `pingStart` carries no exit code — the job has not produced a result yet — but can carry a version and output, such as what triggered the run, which stays with the run even if it never finishes. Exit codes outside 0–255 are ignored by the server.
 
 ## Options
 

@@ -87,7 +87,7 @@ final class ClientTest extends TestCase
         self::assertSame('https://ping.1monitor.io/ping/tok_abc/fail', (string) $requests[0]->getUri());
     }
 
-    #[DataProvider('resultCarryingMethods')]
+    #[DataProvider('pingMethods')]
     public function testOutputIsPostedAsTheRequestBody(string $method, string $expectedUrl): void
     {
         $requests = [];
@@ -113,6 +113,21 @@ final class ClientTest extends TestCase
             (string) $requests[0]->getUri(),
         );
         self::assertSame('boom', (string) $requests[0]->getBody());
+    }
+
+    public function testStartOutputTravelsWithTheVersion(): void
+    {
+        $requests = [];
+        $client = self::clientFor([new Response(200)], $requests);
+
+        $client->pingStart('tok_abc', 'abc123', "trigger: schedule\n");
+
+        self::assertSame('POST', $requests[0]->getMethod());
+        self::assertSame(
+            'https://ping.1monitor.io/ping/tok_abc/start?version=abc123',
+            (string) $requests[0]->getUri(),
+        );
+        self::assertSame("trigger: schedule\n", (string) $requests[0]->getBody());
     }
 
     public function testEmptyOutputSendsAPlainGetPing(): void

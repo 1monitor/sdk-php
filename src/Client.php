@@ -130,9 +130,9 @@ final class Client implements ClientInterface
         return $this->send($token, PingState::Ping, $exitCode, $output, $version);
     }
 
-    public function pingStart(string $token, ?string $version = null): bool
+    public function pingStart(string $token, ?string $version = null, ?string $output = null): bool
     {
-        return $this->send($token, PingState::Start, null, null, $version);
+        return $this->send($token, PingState::Start, null, $output, $version);
     }
 
     public function pingSuccess(
