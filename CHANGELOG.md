@@ -8,6 +8,10 @@ While the package is at `0.x`, minor releases may contain breaking changes.
 
 ## [Unreleased]
 
+### Fixed
+
+- The `User-Agent` header reports the SDK's own version again; 0.6.0 sent `1monitor-sdk-php/0.5.2`.
+
 ## [0.6.0] - 2026-12-14
 
 ### Added
