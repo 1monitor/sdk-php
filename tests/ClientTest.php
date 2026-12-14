@@ -87,7 +87,7 @@ final class ClientTest extends TestCase
         self::assertSame('https://ping.1monitor.io/ping/tok_abc/fail', (string) $requests[0]->getUri());
     }
 
-    #[DataProvider('resultCarryingMethods')]
+    #[DataProvider('pingMethods')]
     public function testOutputIsPostedAsTheRequestBody(string $method, string $expectedUrl): void
     {
         $requests = [];
@@ -115,24 +115,43 @@ final class ClientTest extends TestCase
         self::assertSame('boom', (string) $requests[0]->getBody());
     }
 
-    public function testEmptyOutputSendsAPlainGetPing(): void
+    public function testStartOutputTravelsWithTheVersion(): void
     {
         $requests = [];
         $client = self::clientFor([new Response(200)], $requests);
 
-        $client->pingFail('tok_abc', output: '');
+        $client->pingStart('tok_abc', 'abc123', "trigger: schedule\n");
+
+        self::assertSame('POST', $requests[0]->getMethod());
+        self::assertSame(
+            'https://ping.1monitor.io/ping/tok_abc/start?version=abc123',
+            (string) $requests[0]->getUri(),
+        );
+        self::assertSame("trigger: schedule\n", (string) $requests[0]->getBody());
+    }
+
+    #[DataProvider('pingMethods')]
+    public function testEmptyOutputSendsAPlainGetPing(string $method, string $expectedUrl): void
+    {
+        $requests = [];
+        $client = self::clientFor([new Response(200)], $requests);
+
+        $client->{$method}('tok_abc', output: '');
 
         self::assertSame('GET', $requests[0]->getMethod());
+        self::assertSame($expectedUrl, (string) $requests[0]->getUri());
         self::assertSame('', (string) $requests[0]->getBody());
     }
 
-    public function testOversizedOutputIsTruncatedBeforeSending(): void
+    #[DataProvider('pingMethods')]
+    public function testOversizedOutputIsTruncatedBeforeSending(string $method, string $expectedUrl): void
     {
         $requests = [];
         $client = self::clientFor([new Response(200)], $requests);
 
-        $client->pingFail('tok_abc', output: str_repeat('x', Client::MAX_OUTPUT_BYTES + 500));
+        $client->{$method}('tok_abc', output: str_repeat('x', Client::MAX_OUTPUT_BYTES + 500));
 
+        self::assertSame($expectedUrl, (string) $requests[0]->getUri());
         self::assertSame(Client::MAX_OUTPUT_BYTES, strlen((string) $requests[0]->getBody()));
     }
 

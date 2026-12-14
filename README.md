@@ -83,6 +83,12 @@ The exit code travels as `?exit_code=N`; a non-zero value marks the ping as fail
 
 1Monitor sweeps common credential shapes (tokens, API keys, private keys) out of ping output before storing it, but that is a safety net, not permission: send your job's diagnostic output, not its environment or its config.
 
+`pingStart` takes output too, for context about the run such as what triggered it. It stays with the run even if the run never finishes, and gets the same 10 KB cap and credential sweep:
+
+```php
+$client->pingStart($token, output: "trigger: schedule\nrun: https://github.com/acme/app/actions/runs/123");
+```
+
 ### Tagging pings with the deployed version
 
 Every ping can carry the version of the code that sent it — a release number or the deployed commit SHA — so 1Monitor can tell which deploy a run belongs to. Pass it per call:
@@ -143,13 +149,13 @@ Keep the token in the environment rather than in the source — it is a credenti
 | Method | URL | Meaning |
 |---|---|---|
 | `ping($token, ?$exitCode, ?$output, ?$version)` | `/ping/{token}` | The job is alive. |
-| `pingStart($token, ?$version)` | `/ping/{token}/start` | A run has started. |
+| `pingStart($token, ?$version, ?$output)` | `/ping/{token}/start` | A run has started. |
 | `pingSuccess($token, ?$exitCode, ?$output, ?$version)` | `/ping/{token}/success` | The open run finished successfully. |
 | `pingFail($token, ?$exitCode, ?$output, ?$version)` | `/ping/{token}/fail` | The open run failed. |
 
 Each returns `bool`: `true` when 1Monitor accepted the ping, `false` when it did not.
 
-`exitCode`, `output` and `version` are optional and named. A ping with output is sent as a `POST` with the output as the body; without one it stays a `GET`. `pingStart` carries no exit code or output — the job has not produced a result yet — but does carry a version. Exit codes outside 0–255 are ignored by the server.
+`exitCode`, `output` and `version` are optional and named. A ping with output is sent as a `POST` with the output as the body; without one it stays a `GET`. `pingStart` carries no exit code — the job has not produced a result yet — but can carry a version and output, such as what triggered the run, which stays with the run even if it never finishes. Exit codes outside 0–255 are ignored by the server.
 
 ## Options
 

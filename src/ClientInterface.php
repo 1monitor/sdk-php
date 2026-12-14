@@ -41,10 +41,12 @@ interface ClientInterface
      * @param string|null $version The deployed version, e.g. a release or commit SHA; overrides the client's
      *                             default. Trimmed; anything but 1–64 printable, non-whitespace ASCII characters
      *                             is dropped.
+     * @param string|null $output  Context for the run, such as what triggered it, sent as the request body; an
+     *                             empty string sends none.
      *
      * @throws InvalidArgumentException on an empty token
      */
-    public function pingStart(string $token, ?string $version = null): bool;
+    public function pingStart(string $token, ?string $version = null, ?string $output = null): bool;
 
     /**
      * Closes the open run as successful.
