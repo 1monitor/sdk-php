@@ -8,6 +8,8 @@ While the package is at `0.x`, minor releases may contain breaking changes.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
 ### Added
 
 - `pingStart()` accepts an optional named `output` argument, sent as the request body like the output of the other pings. Use it for context about the run, such as what triggered it; it stays with the run even if the run never finishes.
@@ -85,7 +87,8 @@ Initial release.
 - Retries on connection failures and `5xx` only, with 0.5 s / 1 s backoff, bounded by an overall time budget shared across attempts.
 - `OneMonitor\Sdk\Exception\InvalidArgumentException` for misconfiguration and empty tokens.
 
-[Unreleased]: https://github.com/1monitor/sdk-php/compare/0.5.2...HEAD
+[Unreleased]: https://github.com/1monitor/sdk-php/compare/0.6.0...HEAD
+[0.6.0]: https://github.com/1monitor/sdk-php/compare/0.5.2...0.6.0
 [0.5.2]: https://github.com/1monitor/sdk-php/compare/0.5.1...0.5.2
 [0.5.1]: https://github.com/1monitor/sdk-php/compare/0.5.0...0.5.1
 [0.5.0]: https://github.com/1monitor/sdk-php/compare/0.4.0...0.5.0
