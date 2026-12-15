@@ -1,11 +1,28 @@
-# 1Monitor SDK for PHP
+<p align="center">
+  <a href="https://www.1monitor.io"><img src=".github/logo.svg" alt="1Monitor" width="96" height="96"></a>
+</p>
 
-[![CI](https://github.com/1monitor/sdk-php/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/1monitor/sdk-php/actions/workflows/ci.yml)
-[![Packagist](https://img.shields.io/packagist/v/1monitor/sdk-php.svg)](https://packagist.org/packages/1monitor/sdk-php)
-[![PHP](https://img.shields.io/packagist/dependency-v/1monitor/sdk-php/php.svg)](https://packagist.org/packages/1monitor/sdk-php)
-[![License](https://img.shields.io/packagist/l/1monitor/sdk-php.svg)](LICENSE)
+<h1 align="center">1Monitor SDK for PHP</h1>
 
-Official PHP SDK for [1Monitor](https://www.1monitor.io) — ping your cron jobs, queue workers and scheduled tasks so you find out when they stop running.
+<p align="center">
+  Ping your cron jobs, queue workers and scheduled tasks from PHP,<br>
+  and find out from <a href="https://www.1monitor.io">1Monitor</a> when one stops running, fails or runs too long.
+</p>
+
+<p align="center">
+  <a href="https://github.com/1monitor/sdk-php/actions/workflows/ci.yml"><img src="https://github.com/1monitor/sdk-php/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <a href="https://packagist.org/packages/1monitor/sdk-php"><img src="https://img.shields.io/packagist/v/1monitor/sdk-php.svg" alt="Packagist"></a>
+  <a href="https://packagist.org/packages/1monitor/sdk-php"><img src="https://img.shields.io/packagist/dependency-v/1monitor/sdk-php/php.svg" alt="PHP"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/packagist/l/1monitor/sdk-php.svg" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#the-four-calls">API</a> ·
+  <a href="#options">Options</a> ·
+  <a href="#the-no-throw-guarantee">No-throw guarantee</a> ·
+  <a href="https://www.1monitor.io">1monitor.io</a>
+</p>
 
 ```php
 $client = new OneMonitor\Sdk\Client();
@@ -14,6 +31,17 @@ $client->ping('your-monitor-token');
 
 **Sending a ping never throws and never blocks for long.** Monitoring must not be the thing that takes your job down. See [The no-throw guarantee](#the-no-throw-guarantee).
 
+## Features
+
+- **Heartbeats** — one `ping()` call per run; 1Monitor alerts when the pings stop arriving.
+- **Runs with duration** — `pingStart()` plus `pingSuccess()` or `pingFail()` records how long each run took and alerts on failed or overrunning runs.
+- **Why it failed** — send the exit code and output with a ping, so the alert shows what went wrong.
+- **Deploy tracking** — tag pings with the release or commit SHA, once on the client or per call.
+- **Never throws** — network, TLS and HTTP errors return `false` and go to your PSR-3 logger; your job keeps running.
+- **Bounded time** — retries share one timeout budget, so a ping holds a job up for about 6.5 s at most with the defaults.
+- **Token stays secret** — kept out of logs and exception messages, and never sent over a redirect from `https` to `http`.
+- **Any HTTP stack** — Guzzle by default, or any PSR-18 client; `ClientInterface` for test doubles.
+
 ## Requirements
 
 PHP 8.1 or newer.
@@ -21,7 +49,7 @@ PHP 8.1 or newer.
 ## Install
 
 ```bash
-composer require 1monitor/sdk-php:^0.5
+composer require 1monitor/sdk-php:^0.6
 ```
 
 ## Quickstart
