@@ -8,6 +8,8 @@ While the package is at `0.x`, minor releases may contain breaking changes.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-15
+
 ### Fixed
 
 - The `User-Agent` header reports the SDK's own version again; 0.6.0 sent `1monitor-sdk-php/0.5.2`.
@@ -91,7 +93,8 @@ Initial release.
 - Retries on connection failures and `5xx` only, with 0.5 s / 1 s backoff, bounded by an overall time budget shared across attempts.
 - `OneMonitor\Sdk\Exception\InvalidArgumentException` for misconfiguration and empty tokens.
 
-[Unreleased]: https://github.com/1monitor/sdk-php/compare/0.6.0...HEAD
+[Unreleased]: https://github.com/1monitor/sdk-php/compare/0.6.1...HEAD
+[0.6.1]: https://github.com/1monitor/sdk-php/compare/0.6.0...0.6.1
 [0.6.0]: https://github.com/1monitor/sdk-php/compare/0.5.2...0.6.0
 [0.5.2]: https://github.com/1monitor/sdk-php/compare/0.5.1...0.5.2
 [0.5.1]: https://github.com/1monitor/sdk-php/compare/0.5.0...0.5.1
