@@ -49,7 +49,7 @@ PHP 8.1 or newer.
 ## Install
 
 ```bash
-composer require 1monitor/sdk-php:^0.5
+composer require 1monitor/sdk-php:^0.6
 ```
 
 ## Quickstart
